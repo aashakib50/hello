@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Alex Morgan — Web Developer & UI Designer." />
+  <title>Alex Morgan — Portfolio</title>
+
+  <!-- Optional Google Fonts (gracefully falls back to system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Prevent flash of wrong theme before first paint
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Alex Morgan Home">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-name">Alex Morgan</span>
+      </a>
+
+      <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for freelance &amp; full-time roles
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Building clean, fast, and thoughtful web experiences.
+          </h1>
+
+          <p class="hero-subtitle">
+            Hi, I’m <strong>Alex Morgan</strong> — a full-stack web developer and interface designer focused on accessible, responsive applications crafted with modern web standards.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+
+          <div class="social-row" aria-label="Social links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="mailto:alex@example.com" class="social-link">alex@example.com</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card-header">
+              <span class="window-dot red"></span>
+              <span class="window-dot yellow"></span>
+              <span class="window-dot green"></span>
+              <span class="code-filename">portfolio.js</span>
+            </div>
+            <pre class="code-body"><code><span class="tok-kw">const</span> developer = {
+  <span class="tok-prop">name</span>: <span class="tok-str">"Alex Morgan"</span>,
+  <span class="tok-prop">role</span>: <span class="tok-str">"Web Developer"</span>,
+  <span class="tok-prop">location</span>: <span class="tok-str">"San Francisco, CA"</span>,
+  <span class="tok-prop">focus</span>: [<span class="tok-str">"Frontend"</span>, <span class="tok-str">"UI Systems"</span>, <span class="tok-str">"APIs"</span>],
+  <span class="tok-prop">available</span>: <span class="tok-bool">true</span>,
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About</span>
+          <h2 id="about-title" class="section-title">A little about me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I enjoy turning complex problems into simple, intuitive interfaces. Over the past few years, I’ve built marketing sites, interactive dashboards, and developer tools with an emphasis on performance, accessibility, and clean code.
+            </p>
+            <p>
+              When I’m not writing code, you can find me sketching UI concepts, contributing to open-source documentation, or brewing a good cup of pour-over coffee.
+            </p>
+          </div>
+
+          <div class="stats-grid reveal">
+            <div class="stat-card">
+              <span class="stat-value">4+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">25+</span>
+              <span class="stat-label">Projects Shipped</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Responsive Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Toolkit</span>
+          <h2 id="skills-title" class="section-title">Skills &amp; technologies</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-group reveal">
+            <h3 class="skill-group-title">Frontend</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3 / Grid / Flexbox</li>
+              <li class="tag">JavaScript (ES6+)</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">React</li>
+              <li class="tag">Accessibility (WCAG)</li>
+            </ul>
+          </article>
+
+          <article class="skill-group reveal">
+            <h3 class="skill-group-title">Backend &amp; Data</h3>
+            <ul class="tag-list">
+              <li class="tag">Node.js</li>
+              <li class="tag">Express</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">REST APIs</li>
+              <li class="tag">Python</li>
+              <li class="tag">SQLite</li>
+            </ul>
+          </article>
+
+          <article class="skill-group reveal">
+            <h3 class="skill-group-title">Design &amp; Workflow</h3>
+            <ul class="tag-list">
+              <li class="tag">Figma</li>
+              <li class="tag">Design Systems</li>
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag">CI / CD</li>
+              <li class="tag">Testing</li>
+              <li class="tag">Performance Audits</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 id="projects-title" class="section-title">Featured projects</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="web-app" role="tab" aria-selected="false">Web Apps</button>
+            <button type="button" class="filter-btn" data-filter="design" role="tab" aria-selected="false">UI / Design</button>
+            <button type="button" class="filter-btn" data-filter="open-source" role="tab" aria-selected="false">Open Source</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="web-app">
+            <div class="project-thumb thumb-blue" aria-hidden="true">
+              <div class="thumb-ui">
+                <div class="thumb-bar"></div>
+                <div class="thumb-row">
+                  <div class="thumb-box tall"></div>
+                  <div class="thumb-col">
+                    <div class="thumb-box"></div>
+                    <div class="thumb-box"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">Web App</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3 class="project-title">Pulse Analytics Dashboard</h3>
+              <p class="project-desc">
+                Real-time metrics dashboard with customizable widgets, CSV export, and dark-mode data visualizations.
+              </p>
+              <ul class="tag-list compact">
+                <li class="tag">JavaScript</li>
+                <li class="tag">CSS Grid</li>
+                <li class="tag">REST API</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="link-btn project-detail-trigger" data-project="pulse">Details</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="design">
+            <div class="project-thumb thumb-emerald" aria-hidden="true">
+              <div class="thumb-ui centered">
+                <div class="thumb-circle"></div>
+                <div class="thumb-line wide"></div>
+                <div class="thumb-line short"></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">UI / Design</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">Folio Design System</h3>
+              <p class="project-desc">
+                Lightweight token-driven component library featuring accessible modals, forms, and responsive typography scales.
+              </p>
+              <ul class="tag-list compact">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS Variables</li>
+                <li class="tag">Figma</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="link-btn project-detail-trigger" data-project="folio">Details</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="open-source">
+            <div class="project-thumb thumb-amber" aria-hidden="true">
+              <div class="thumb-ui terminal">
+                <div class="thumb-line accent"></div>
+                <div class="thumb-line wide"></div>
+                <div class="thumb-line mid"></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">Open Source</span>
+                <span class="project-year">2025</span>
+              </div>
+              <h3 class="project-title">QuickNote Markdown CLI</h3>
+              <p class="project-desc">
+                Zero-dependency command-line utility for indexing, tagging, and searching local markdown notes in milliseconds.
+              </p>
+              <ul class="tag-list compact">
+                <li class="tag">Node.js</li>
+                <li class="tag">CLI</li>
+                <li class="tag">Markdown</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="link-btn project-detail-trigger" data-project="quicknote">Details</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="web-app">
+            <div class="project-thumb thumb-violet" aria-hidden="true">
+              <div class="thumb-ui">
+                <div class="thumb-bar"></div>
+                <div class="thumb-line wide"></div>
+                <div class="thumb-line mid"></div>
+                <div class="thumb-line short"></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">Web App</span>
+                <span class="project-year">2024</span>
+              </div>
+              <h3 class="project-title">FocusFlow Task Board</h3>
+              <p class="project-desc">
+                Keyboard-first Kanban board with local-first persistence, Pomodoro focus timer, and instant filtering.
+              </p>
+              <ul class="tag-list compact">
+                <li class="tag">Vanilla JS</li>
+                <li class="tag">LocalStorage</li>
+                <li class="tag">Accessibility</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="link-btn project-detail-trigger" data-project="focusflow">Details</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">Source ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Background</span>
+          <h2 id="experience-title" class="section-title">Experience</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-period">2024 — Present</div>
+            <div class="timeline-content">
+              <h3 class="timeline-role">Frontend Engineer · Northstar Labs</h3>
+              <p class="timeline-desc">
+                Lead UI development for the customer analytics platform, improving Lighthouse performance scores from 72 to 98 and building a shared component library.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-period">2022 — 2024</div>
+            <div class="timeline-content">
+              <h3 class="timeline-role">Web Developer · Studio Bright</h3>
+              <p class="timeline-desc">
+                Delivered responsive marketing websites, interactive product showcases, and custom CMS integrations for startups and design agencies.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-period">2018 — 2022</div>
+            <div class="timeline-content">
+              <h3 class="timeline-role">B.S. in Computer Science · State University</h3>
+              <p class="timeline-desc">
+                Focused on human-computer interaction, web systems, and software engineering fundamentals.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-eyebrow">Contact</span>
+          <h2 id="contact-title" class="section-title">Let’s work together</h2>
+          <p class="contact-lead">
+            Have a project in mind, a role to discuss, or just want to say hello? Send a message or copy my email below.
+          </p>
+
+          <div class="email-box">
+            <span class="email-address" id="email-text">alex@example.com</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" required autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="current-year"></span> Alex Morgan. Built with HTML, CSS &amp; JS.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow" id="modal-category"></span>
+          <h3 id="modal-title" class="modal-title"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p id="modal-summary" class="modal-summary"></p>
+      <h4 class="modal-subheading">Key Highlights</h4>
+      <ul id="modal-highlights" class="modal-highlights"></ul>
+      <div class="modal-footer">
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo ↗</a>
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Source</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
